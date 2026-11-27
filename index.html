@@ -1,0 +1,306 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SortLab | Sorting Visualizer</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- Chart.js Library -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <header class="navbar">
+        <div class="logo">Sort<span>Lab.</span></div>
+
+        <div class="nav-tag">ALGORITHM PLAYGROUND</div>
+
+        <button id="themeBtn" class="small-btn">
+            ☀ Theme
+        </button>
+    </header>
+
+    <main class="container">
+
+        <!-- Hero Section -->
+        <section class="hero">
+            <p class="eyebrow">INTERACTIVE LEARNING EXPERIENCE</p>
+
+            <h1>
+                Sorting Algorithm
+                <span>Visualizer</span>
+            </h1>
+
+            <p>
+                Explore, visualize and compare sorting algorithms in real time.
+            </p>
+        </section>
+
+        <!-- Control Panel -->
+        <section class="control-panel panel">
+
+            <div class="control">
+                <label>
+                    Array Size
+                    <strong id="sizeLabel">30</strong>
+                </label>
+
+                <input
+                    type="range"
+                    id="arraySize"
+                    min="2"
+                    max="100"
+                    value="30"
+                >
+            </div>
+
+            <div class="control">
+                <label>Animation Speed</label>
+
+                <select id="speed">
+                    <option value="250">0.5x</option>
+                    <option value="120" selected>1x</option>
+                    <option value="60">2x</option>
+                    <option value="20">5x</option>
+                </select>
+            </div>
+
+            <div class="control">
+                <label>Algorithm</label>
+
+                <select id="algorithm">
+                    <option value="bubble">Bubble Sort</option>
+                    <option value="merge">Merge Sort</option>
+                    <option value="quick">Quick Sort</option>
+                    <option value="insertion">Insertion Sort</option>
+                </select>
+            </div>
+
+            <!-- Buttons -->
+            <div class="actions">
+                <button id="generateBtn" class="btn secondary">
+                    ↻ Generate
+                </button>
+
+                <button id="startBtn" class="btn primary">
+                    ▶ Start Sorting
+                </button>
+
+                <button id="pauseBtn" class="btn secondary">
+                    Ⅱ Pause
+                </button>
+
+                <button id="resetBtn" class="btn secondary">
+                    ⟲ Reset
+                </button>
+
+                <button id="compareBtn" class="btn primary">
+                    ⇄ Compare Bubble &amp; Merge
+                </button>
+            </div>
+
+            <!-- Custom Array -->
+            <div class="custom-input">
+                <input
+                    id="customArray"
+                    type="text"
+                    placeholder="Enter numbers: 45, 12, 89, 23, 5"
+                >
+
+                <button id="customBtn" class="btn secondary">
+                    Use Custom Array
+                </button>
+            </div>
+
+            <p id="status">
+                Ready to visualize sorting algorithms.
+            </p>
+
+        </section>
+
+        <!-- Visualization -->
+        <section id="visualPanel" class="panel visual-panel">
+
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">LIVE VISUALIZATION</p>
+                    <h2 id="visualTitle">Bubble Sort</h2>
+                </div>
+
+                <span class="live-badge">● LIVE</span>
+            </div>
+
+            <div id="bars" class="bars"></div>
+
+            <div class="legend">
+                <span><i class="normal"></i> Unsorted</span>
+                <span><i class="active"></i> Comparing</span>
+                <span><i class="sorted"></i> Sorted</span>
+            </div>
+
+        </section>
+
+        <!-- Side-by-side comparison -->
+        <section class="panel comparison-panel">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">SIDE-BY-SIDE COMPARISON</p>
+                    <h2>Bubble Sort vs Merge Sort</h2>
+                </div>
+
+                <button id="pauseCompareBtn" class="btn secondary">
+                    Ⅱ Pause Comparison
+                </button>
+            </div>
+
+            <p id="compareStatus" class="comparison-status">
+                Both algorithms will sort the same array when you start comparison.
+            </p>
+
+            <div class="comparison-grid">
+                <article class="comparison-card">
+                    <h3>Bubble Sort</h3>
+                    <div id="bubbleBars" class="bars comparison-bars"></div>
+                    <p class="comparison-stats">
+                        Comparisons: <strong id="bubbleComparisons">0</strong>
+                        <span>·</span>
+                        Swaps: <strong id="bubbleSwaps">0</strong>
+                        <span>·</span>
+                        Time: <strong id="bubbleTime">0.00 ms</strong>
+                    </p>
+                </article>
+
+                <article class="comparison-card">
+                    <h3>Merge Sort</h3>
+                    <div id="mergeBars" class="bars comparison-bars"></div>
+                    <p class="comparison-stats">
+                        Comparisons: <strong id="mergeComparisons">0</strong>
+                        <span>·</span>
+                        Writes: <strong id="mergeSwaps">0</strong>
+                        <span>·</span>
+                        Time: <strong id="mergeTime">0.00 ms</strong>
+                    </p>
+                </article>
+            </div>
+        </section>
+
+        <!-- Statistics -->
+        <section class="stats-grid">
+
+            <div class="panel stat-card">
+                <p>Comparisons</p>
+                <h2 id="comparisons">0</h2>
+            </div>
+
+            <div class="panel stat-card">
+                <p>Swaps / Writes</p>
+                <h2 id="swaps">0</h2>
+            </div>
+
+            <div class="panel stat-card">
+                <p>Array Accesses</p>
+                <h2 id="accesses">0</h2>
+            </div>
+
+            <div class="panel stat-card">
+                <p>Execution Time</p>
+                <h2 id="time">0.00 ms</h2>
+            </div>
+
+        </section>
+
+        <!-- Performance Chart -->
+        <section class="panel chart-panel">
+
+            <p class="eyebrow">PERFORMANCE ANALYSIS</p>
+
+            <h2>Algorithm Comparison</h2>
+
+            <canvas id="performanceChart"></canvas>
+
+            <button id="benchmarkBtn" class="btn primary">
+                Run All Benchmarks
+            </button>
+
+            <p id="benchmarkStatus">
+                Benchmark results will appear here.
+            </p>
+
+        </section>
+
+        <!-- Complexity Table -->
+        <section class="panel complexity">
+
+            <p class="eyebrow">ALGORITHM KNOWLEDGE</p>
+
+            <h2>Time Complexity</h2>
+
+            <div class="table-wrap">
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Algorithm</th>
+                            <th>Best</th>
+                            <th>Average</th>
+                            <th>Worst</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <tr>
+                            <td>Bubble Sort</td>
+                            <td>O(n)</td>
+                            <td>O(n²)</td>
+                            <td>O(n²)</td>
+                        </tr>
+
+                        <tr>
+                            <td>Merge Sort</td>
+                            <td>O(n log n)</td>
+                            <td>O(n log n)</td>
+                            <td>O(n log n)</td>
+                        </tr>
+
+                        <tr>
+                            <td>Quick Sort</td>
+                            <td>O(n log n)</td>
+                            <td>O(n log n)</td>
+                            <td>O(n²)</td>
+                        </tr>
+
+                        <tr>
+                            <td>Insertion Sort</td>
+                            <td>O(n)</td>
+                            <td>O(n²)</td>
+                            <td>O(n²)</td>
+                        </tr>
+                    </tbody>
+
+                </table>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>SortLab. | CSE 2B Mini Project</p>
+        <p>Built with HTML, CSS and JavaScript</p>
+    </footer>
+
+    <!-- JavaScript Files -->
+    <script src="css/js/algorithms.js"></script>
+    <script src="css/js/visualizer.js"></script>
+    <script src="css/js/statistics.js"></script>
+    <script src="css/js/main.js"></script>
+
+</body>
+</html>
